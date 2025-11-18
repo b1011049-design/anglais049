@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雅思7分目標教材</title>
+    <style>
+        /* 基本樣式設置 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #388e3c;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #66bb6a;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #388e3c;
+        }
+
+        button {
+            background-color: #388e3c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #66bb6a;
+        }
+
+        input, select {
+            padding: 8px;
+            margin-top: 5px;
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .unit {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#listening" onclick="switchUnit('listening')">聽力測驗</a></li>
+                <li><a href="#reading" onclick="switchUnit('reading')">商業書信閱讀測驗</a></li>
+                <li><a href="#grammar" onclick="switchUnit('grammar')">文法選擇題</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <!-- 聽力測驗單元 -->
+            <section id="listening" class="unit">
+                <h2>聽力測驗</h2>
+                <p>請聆聽以下音檔，並填寫空格。</p>
+                <audio id="audio-player" controls>
+                    <source src="audio/english-uk.mp3" type="audio/mp3">
+                    Your browser does not support the audio element.
+                </audio>
+                <br>
+                <label for="listening-answer">填入答案：</label>
+                <input type="text" id="listening-answer" placeholder="請輸入答案">
+                <button onclick="checkListeningAnswer()">提交答案</button>
+                <p id="listening-feedback"></p>
+                <button id="replay-button" onclick="replayAudio()">重播</button>
+                <p>重播次數：<span id="replay-count">0</span>/3</p>
+            </section>
+            
+            <!-- 商業書信閱讀測驗 -->
+            <section id="reading" class="unit" style="display:none;">
+                <h2>商業書信閱讀測驗</h2>
+                <p>以下是商業書信的一部分，請閱讀並回答問題：</p>
+                <p>Dear Mr. Smith,</p>
+                <p>I am writing to inquire about the possibility of extending the deadline for our project submission...</p>
+                <label for="reading-answer">根據信件內容，選擇正確答案：</label>
+                <select id="reading-answer">
+                    <option value="option1">選項 1</option>
+                    <option value="option2">選項 2</option>
+                    <option value="option3">選項 3</option>
+                </select>
+                <button onclick="checkReadingAnswer()">提交答案</button>
+                <p id="reading-feedback"></p>
+            </section>
+
+            <!-- 文法選擇題 -->
+            <section id="grammar" class="unit" style="display:none;">
+                <h2>文法選擇題</h2>
+                <p>選擇下列句子的正確文法：</p>
+                <p>She ____ a book yesterday.</p>
+                <select id="grammar-answer">
+                    <option value="has read">has read</option>
+                    <option value="read">read</option>
+                    <option value="reading">reading</option>
+                </select>
+                <button onclick="checkGrammarAnswer()">提交答案</button>
+                <p id="grammar-feedback"></p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        let replayCount = 0; // 重播次數
+        const maxReplays = 3; // 最大重播次數
+
+        // 切換單元
+        function switchUnit(unitId) {
+            const units = document.querySelectorAll('.unit');
+            units.forEach(unit => unit.style.display = 'none');
+            document.getElementById(unitId).style.display = 'block';
+        }
+
+        // 重新播放音檔
+        function replayAudio() {
+            if (replayCount < maxReplays) {
+                const audio = document.getElementById('audio-player');
+                audio.currentTime = 0;
+                audio.play();
+                replayCount++;
+                document.getElementById('replay-count').textContent = replayCount;
+            } else {
+                alert("您已達到最大重播次數！");
+            }
+        }
+
+        // 聽力填空題檢查
+        function checkListeningAnswer() {
+            const answer = document.getElementById('listening-answer').value.toLowerCase();
+            const correctAnswer = "example"; // 假設答案為 "example"
+            
+            if (answer === correctAnswer) {
+                document.getElementById('listening-feedback').textContent = "恭喜！答案正確。";
+            } else {
+                document.getElementById('listening-feedback').textContent = "答案錯誤，再試一次！";
+            }
+        }
+
+        // 商業書信閱讀理解題檢查
+        function checkReadingAnswer() {
+            const selectedAnswer = document.getElementById('reading-answer').value;
+            const correctAnswer = "option1"; // 假設正確答案為選項1
+
+            if (selectedAnswer === correctAnswer) {
+                document.getElementById('reading-feedback').textContent = "恭喜！答案正確。";
+            } else {
+                document.getElementById('reading-feedback').textContent = "答案錯誤，再試一次！";
+            }
+        }
+
+        // 文法選擇題檢查
+        function checkGrammarAnswer() {
+            const selectedAnswer = document.getElementById('grammar-answer').value;
+            const correctAnswer = "read"; // 假設正確答案為 "read"
+
+            if (selectedAnswer === correctAnswer) {
+                document.getElementById('grammar-feedback').textContent = "恭喜！答案正確。";
+            } else {
+                document.getElementById('grammar-feedback').textContent = "答案錯誤，再試一次！";
+            }
+        }
+    </script>
+</body>
+</html>
